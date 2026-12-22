@@ -1,0 +1,38 @@
+# Ghostty settings that match the Tilix profile in tilix/tilix-settings.dconf.
+# List every option and its documentation with:
+#   ghostty +show-config --default --docs
+
+# Colours: the Dracula scheme in tilix/Dracula.json.
+background = #282936
+foreground = #F8F8F2
+palette = 0=#000000
+palette = 1=#FF5454
+palette = 2=#50FA7B
+palette = 3=#F1FA8C
+palette = 4=#BD93F9
+palette = 5=#FF79C6
+palette = 6=#8BE8FD
+palette = 7=#BFBFBF
+palette = 8=#4D4D4D
+palette = 9=#FF6E67
+palette = 10=#5AF78D
+palette = 11=#F4F99D
+palette = 12=#CAA8FA
+palette = 13=#FF92D0
+palette = 14=#9AEDFE
+palette = 15=#E6E6E6
+
+# Bold text uses the bright palette colours (8-15), as in Tilix.
+bold-color = bright
+
+# Tilix's 6% transparency, written as opacity.
+background-opacity = 0.94
+
+# Tilix takes this font from the GNOME monospace font setting.
+font-family = Ubuntu Sans Mono
+font-size = 13
+
+# Ghostty's shell integration draws a bar cursor at the prompt. no-cursor turns
+# that off, which leaves the block cursor on everywhere.
+cursor-style = block
+shell-integration-features = no-cursor
