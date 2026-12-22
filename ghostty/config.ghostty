@@ -36,3 +36,7 @@ font-size = 13
 # that off, which leaves the block cursor on everywhere.
 cursor-style = block
 shell-integration-features = no-cursor
+
+# Ctrl+Shift+W closes the focused split. Ghostty's default for this key is
+# close_tab, which closes every split in the tab.
+keybind = ctrl+shift+w=close_surface
