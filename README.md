@@ -58,6 +58,7 @@ first; nothing is overwritten in place.
 | `zsh/zshrc` | `~/.zshrc` |
 | `tilix/Dracula.json` | `~/.config/tilix/schemes/Dracula.json` |
 | `ghostty/config.ghostty` | `~/.config/ghostty/config.ghostty` |
+| `ghostty/splits.css` | `~/.config/ghostty/splits.css` |
 | `zsh/local.zsh.example` | copied to `zsh/local.zsh` if that does not exist |
 | `claude/statusline-command.sh` | `~/.claude/statusline-command.sh` |
 | `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` |

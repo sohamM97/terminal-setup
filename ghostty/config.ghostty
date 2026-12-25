@@ -28,6 +28,15 @@ bold-color = bright
 # Tilix's 6% transparency, written as opacity.
 background-opacity = 0.94
 
+# The line between splits, which is also the handle to drag when resizing them.
+# This is a darker shade of Dracula's blue-grey comment colour, #6272A4. The
+# default is close to the background colour and hard to see.
+split-divider-color = #414B6C
+
+# Sets the thickness of that line. Ghostty looks for this file in
+# ~/.config/ghostty, where install.sh links it.
+gtk-custom-css = splits.css
+
 # Tilix takes this font from the GNOME monospace font setting.
 font-family = Ubuntu Sans Mono
 font-size = 13

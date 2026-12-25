@@ -1,0 +1,8 @@
+/* Thickness of the line between splits. Ghostty has no setting for it, and GTK
+   draws it 1px thick by default. min-width applies to splits side by side,
+   min-height to splits stacked one above the other.
+   The colour is split-divider-color in config.ghostty. */
+.window .split paned > separator {
+  min-width: 2px;
+  min-height: 2px;
+}

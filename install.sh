@@ -115,6 +115,7 @@ fi
 
 log "ghostty"
 link ghostty/config.ghostty "$HOME/.config/ghostty/config.ghostty"
+link ghostty/splits.css "$HOME/.config/ghostty/splits.css"
 
 # These two ask their own questions: install-k8s.sh about kubectl, krew, helm
 # and argocd, install-claude.sh about Claude Code. install-claude.sh puts the
