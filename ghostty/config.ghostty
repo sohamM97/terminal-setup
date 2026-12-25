@@ -1,8 +1,8 @@
-# Ghostty settings that match the Tilix profile in tilix/tilix-settings.dconf.
+# Ghostty settings. Ctrl+Shift+, reloads them in a running window.
 # List every option and its documentation with:
 #   ghostty +show-config --default --docs
 
-# Colours: the Dracula scheme in tilix/Dracula.json.
+# Colours: Dracula.
 background = #282936
 foreground = #F8F8F2
 palette = 0=#000000
@@ -22,10 +22,10 @@ palette = 13=#FF92D0
 palette = 14=#9AEDFE
 palette = 15=#E6E6E6
 
-# Bold text uses the bright palette colours (8-15), as in Tilix.
+# Bold text uses the bright palette colours (8-15).
 bold-color = bright
 
-# Tilix's 6% transparency, written as opacity.
+# 6% transparency, written as opacity.
 background-opacity = 0.94
 
 # The line between splits, which is also the handle to drag when resizing them.
@@ -37,7 +37,6 @@ split-divider-color = #414B6C
 # ~/.config/ghostty, where install.sh links it.
 gtk-custom-css = splits.css
 
-# Tilix takes this font from the GNOME monospace font setting.
 font-family = Ubuntu Sans Mono
 font-size = 13
 

@@ -1,13 +1,13 @@
 # terminal-setup
 
-A zsh and tilix setup for Linux, kept in one place so a new machine can be
+A zsh and Ghostty setup for Linux, kept in one place so a new machine can be
 brought to the same state in a few minutes. Clone it and run one script.
 
 What you get:
 
 - **zsh** as the login shell
 - **oh-my-zsh** with the `kphoen` theme and the `git` + `zsh-autosuggestions` plugins
-- **tilix** as the terminal, with a Dracula colour scheme at 6% transparency
+- **Ghostty** as the terminal, with a Dracula colour scheme at 6% transparency
 - **fzf** for fuzzy history and file search (`Ctrl-R`, `Ctrl-T`)
 - **kubectl** as `k`, with krew and the `ctx` and `ns` plugins
 - a **Claude Code status line**
@@ -35,11 +35,15 @@ find and asks once:
 
 ```
 programs
-  Missing: tilix jq fzf. Install them now? [y/N]
+  Missing: jq ghostty fzf. Install them now? [y/N]
 ```
 
-`zsh git curl tilix jq` come from apt; `oh-my-zsh`, `zsh-autosuggestions` and
-`fzf` come from their own installers. Answer no and it goes straight on to the
+`zsh git curl jq` come from apt; `oh-my-zsh`, `zsh-autosuggestions` and
+`fzf` come from their own installers. Ghostty comes from apt on Ubuntu 26.04
+and later. On 24.04 it comes from
+[ghostty-ubuntu](https://github.com/mkasberg/ghostty-ubuntu), a community
+package that [Ghostty's install page](https://ghostty.org/docs/install/binary)
+links to. Answer no and it goes straight on to the
 config files. Making zsh the login shell is asked separately, because `chsh`
 wants your password and only takes effect at your next login. The Kubernetes
 tools and Claude Code have their own questions further down.
@@ -56,9 +60,9 @@ first; nothing is overwritten in place.
 | repo file | lands at |
 |---|---|
 | `zsh/zshrc` | `~/.zshrc` |
-| `tilix/Dracula.json` | `~/.config/tilix/schemes/Dracula.json` |
 | `ghostty/config.ghostty` | `~/.config/ghostty/config.ghostty` |
 | `ghostty/splits.css` | `~/.config/ghostty/splits.css` |
+| `tilix/Dracula.json` | `~/.config/tilix/schemes/Dracula.json`, if Tilix is installed |
 | `zsh/local.zsh.example` | copied to `zsh/local.zsh` if that does not exist |
 | `claude/statusline-command.sh` | `~/.claude/statusline-command.sh` |
 | `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` |
@@ -71,7 +75,7 @@ The scripts themselves:
 | `k8s/install-k8s.sh` | the Kubernetes part on its own; `install.sh` always calls it |
 | `claude/install-claude.sh` | the Claude Code part on its own; `install.sh` always calls it |
 | `lib.sh` | the `log`, `run`, `link` and `confirm` helpers the two install scripts share; sourced, not run |
-| `tilix/tilix-settings.dconf` | loaded into dconf at `/com/gexperts/Tilix/` |
+| `tilix/tilix-settings.dconf` | loaded into dconf at `/com/gexperts/Tilix/`, if Tilix is installed |
 
 ## Per-machine settings: `zsh/local.zsh`
 
@@ -254,9 +258,12 @@ To add another setting, put it in the fragment and re-run the script.
 
 ### Newlines in the prompt
 
+In Ghostty, `Shift+Enter` starts a new line in the prompt, with
+[no setup needed](https://code.claude.com/docs/en/terminal-config).
+
 In Tilix, Shift+Enter submits the prompt, the same as Enter. Use `Alt+Enter`
-or `Ctrl+J` to start a new line instead. `/terminal-setup` cannot fix this,
-because Tilix is not one of the terminals it supports.
+or `Ctrl+J` there instead. `/terminal-setup` cannot fix this, because Tilix is
+not one of the terminals it supports.
 
 ### Skills
 
@@ -292,7 +299,36 @@ would not do — Claude Code loads hooks from a settings file or an installed
 plugin, never from `~/.claude/skills/`. Restart Claude Code afterwards. That
 repo's own README is the authority on all of this.
 
+## Ghostty
+
+`ghostty/config.ghostty` holds the settings: Dracula colours, 6% background
+transparency, and the `Ubuntu Sans Mono` font at size 13. After editing it,
+press `Ctrl+Shift+,` to reload it in a running window. To check it for
+mistakes first:
+
+```sh
+ghostty +validate-config
+```
+
+`ghostty/splits.css` sets the thickness of the line between splits, which
+Ghostty has no setting for.
+
+No Nerd Font is installed and the `kphoen` theme does not need one, so there
+are no missing-glyph boxes to worry about.
+
+`Ctrl+Alt+T` in GNOME opens the system's default terminal,
+`x-terminal-emulator`. The ghostty-ubuntu package registers Ghostty there with
+a higher priority than GNOME Terminal and Tilix, so it becomes the default by
+itself. If another terminal opens, choose Ghostty by hand:
+
+```sh
+sudo update-alternatives --config x-terminal-emulator
+```
+
 ## Tilix
+
+Ghostty is the terminal this repo installs. The Tilix settings are kept for
+machines that already have Tilix, and `install.sh` skips them everywhere else.
 
 Tilix stores its settings in dconf, not in a file, so they are exported here
 instead of symlinked. To capture changes made through the Tilix preferences
@@ -313,9 +349,6 @@ setup was built against `Ubuntu Sans Mono 13`. To match it:
 ```sh
 gsettings set org.gnome.desktop.interface monospace-font-name 'Ubuntu Sans Mono 13'
 ```
-
-No Nerd Font is installed and the `kphoen` theme does not need one, so there
-are no missing-glyph boxes to worry about.
 
 The 6% background transparency shows the desktop wallpaper through the
 terminal. That is a per-profile setting and comes across with the dconf load.
@@ -339,6 +372,6 @@ terminal. That is a per-profile setting and comes across with the dconf load.
 
 ## Keeping it up to date
 
-`zsh/zshrc` and `tilix/Dracula.json` are symlinked into place, so edits to
-them are already in the repo — just commit. Tilix's dconf settings need the
+`zsh/zshrc`, the two files in `ghostty/` and `tilix/Dracula.json` are symlinked
+into place, so edits to them are already in the repo — just commit. Tilix's dconf settings need the
 `dconf dump` above re-run before committing.

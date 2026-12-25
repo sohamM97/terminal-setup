@@ -23,13 +23,14 @@ AUTOSUGGEST="$HOME/.oh-my-zsh/custom/plugins/zsh-autosuggestions"
 log "programs"
 
 # jq parses the JSON that Claude Code feeds the status line script.
-APT_PACKAGES=(zsh git curl tilix jq)
+APT_PACKAGES=(zsh git curl jq)
 apt_missing=()
 for p in "${APT_PACKAGES[@]}"; do
   command -v "$p" >/dev/null 2>&1 || apt_missing+=("$p")
 done
 
 extras=()
+command -v ghostty >/dev/null 2>&1 || extras+=(ghostty)
 [ -d "$HOME/.oh-my-zsh" ] || extras+=(oh-my-zsh)
 [ -d "$AUTOSUGGEST" ] || extras+=(zsh-autosuggestions)
 [ -d "$HOME/.fzf" ] || extras+=(fzf)
@@ -39,7 +40,7 @@ extras=()
 missing=(${apt_missing[@]+"${apt_missing[@]}"} ${extras[@]+"${extras[@]}"})
 
 if [ ${#missing[@]} -eq 0 ]; then
-  log "  all present: ${APT_PACKAGES[*]}, oh-my-zsh, zsh-autosuggestions, fzf"
+  log "  all present: ${APT_PACKAGES[*]}, ghostty, oh-my-zsh, zsh-autosuggestions, fzf"
 elif ! confirm "Missing: ${missing[*]}. Install them now?"; then
   log "  not installing them — the config files below still go in"
 else
@@ -50,6 +51,23 @@ else
       sudo apt-get install -y "${apt_missing[@]}"
     else
       log "  no apt-get on this machine — install ${apt_missing[*]} with its own package manager"
+    fi
+  fi
+
+  # Ubuntu packages Ghostty from 26.04 on. For 24.04, Ghostty's own docs point
+  # to the community .deb from ghostty-ubuntu:
+  # https://ghostty.org/docs/install/binary
+  # That installer downloads the .deb into the current directory, so it runs in
+  # a temporary one.
+  if ! command -v ghostty >/dev/null 2>&1; then
+    log "  ghostty"
+    if apt-cache show ghostty >/dev/null 2>&1; then
+      sudo apt-get install -y ghostty
+    else
+      (
+        cd "$(mktemp -d)"
+        bash -c "$(curl -fsSL https://raw.githubusercontent.com/mkasberg/ghostty-ubuntu/HEAD/install.sh)"
+      ) || log "  ghostty did not install — see https://ghostty.org/docs/install/binary"
     fi
   fi
 
@@ -98,24 +116,26 @@ else
   run cp "$REPO/zsh/local.zsh.example" "$REPO/zsh/local.zsh"
 fi
 
-log "tilix colour scheme"
-link tilix/Dracula.json "$HOME/.config/tilix/schemes/Dracula.json"
-
-log "tilix settings (dconf)"
-if command -v dconf >/dev/null 2>&1; then
-  if [ "$DRY" = 1 ]; then
-    log "  would run: dconf load /com/gexperts/Tilix/ < tilix/tilix-settings.dconf"
-  else
-    dconf load /com/gexperts/Tilix/ < "$REPO/tilix/tilix-settings.dconf"
-    log "  loaded"
-  fi
-else
-  log "  dconf not found, skipped"
-fi
-
 log "ghostty"
 link ghostty/config.ghostty "$HOME/.config/ghostty/config.ghostty"
 link ghostty/splits.css "$HOME/.config/ghostty/splits.css"
+
+# Ghostty is the terminal this repo installs. Tilix gets its settings only on a
+# machine that already has it.
+log "tilix"
+if ! command -v tilix >/dev/null 2>&1; then
+  log "  not installed, skipped"
+else
+  link tilix/Dracula.json "$HOME/.config/tilix/schemes/Dracula.json"
+  if ! command -v dconf >/dev/null 2>&1; then
+    log "  dconf not found, settings skipped"
+  elif [ "$DRY" = 1 ]; then
+    log "  would run: dconf load /com/gexperts/Tilix/ < tilix/tilix-settings.dconf"
+  else
+    dconf load /com/gexperts/Tilix/ < "$REPO/tilix/tilix-settings.dconf"
+    log "  settings loaded into dconf"
+  fi
+fi
 
 # These two ask their own questions: install-k8s.sh about kubectl, krew, helm
 # and argocd, install-claude.sh about Claude Code. install-claude.sh puts the
