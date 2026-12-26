@@ -48,3 +48,7 @@ shell-integration-features = no-cursor
 # Ctrl+Shift+W closes the focused split. Ghostty's default for this key is
 # close_tab, which closes every split in the tab.
 keybind = ctrl+shift+w=close_surface
+
+# Ghostty's default for Ctrl+Enter is toggle_fullscreen. Unbinding it passes the
+# key to the program in the terminal. Claude Code uses it for "send now".
+keybind = ctrl+enter=unbind
